@@ -1,0 +1,22 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Current File with Arguments",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "args": [
+                "--INPUT_GSPLY_Path", "D:\\Project\\3dgsModel\\kuminfan-test\\point_cloud_qingfeng.ply",
+                "--OUTPUT_GSPLY_FOLDER", "D:\\Project\\3dgsModel\\kuminfan-test\\output",
+                "--LATITUDE", "37.06609",
+                "--LONGITUDE", "114.50201",
+                "--ALTITUDE", "0"
+            ]
+        },
+    ]
+}
