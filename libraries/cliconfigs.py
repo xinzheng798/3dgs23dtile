@@ -55,16 +55,16 @@ class VGBuildConfig(BaseConfig):
         # [method]
 
         # n_g_in_c
-        self.BUILD_APPROPRIATE_COUNT_OF_GAUSSIANS_IN_ONE_CLUSTER: int = 1048576
+        self.BUILD_APPROPRIATE_COUNT_OF_GAUSSIANS_IN_ONE_CLUSTER: int = 8192
         # n_c_in_cg
         self.BUILD_APPROPRIATE_COUNT_OF_CLUSTERS_IN_ONE_CLUSTER_GROUP: int = 2
-        self.BUILD_MAX_COUNT_OF_CLUSTERS_IN_COARSEST_LOD_LAYER: int = 1
+        self.BUILD_MAX_COUNT_OF_CLUSTERS_IN_COARSEST_LOD_LAYER: int = 4
 
         self.SIMPLIFICATION_INITIALIZATION_DOWNSAMPLE_STRATEGY: str = (
             "voxels+osss23+s216"
         )
         self.SIMPLIFICATION_INITIALIZATION_SCALE_EXPANSION: bool = True
-        self.SIMPLIFICATION_ITERATION: int = 64
+        self.SIMPLIFICATION_ITERATION: int = 16
 
         # loss
         self.SIMPLIFICATION_LOSS_LAMBDA_DSSIM: float = 0.2

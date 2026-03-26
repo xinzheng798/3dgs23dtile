@@ -91,7 +91,7 @@ def merge_json_files(folder_path, output_file="tileset.json"):
                 "boundingVolume": data['root']['boundingVolume'],
                 "refine": data.get('refine', 'REPLACE'),
                 "content": {
-                    "uri": "LOD-0/"+rel_path
+                    "uri": rel_path
                 }
             }
             children.append(child)
@@ -112,21 +112,21 @@ def merge_json_files(folder_path, output_file="tileset.json"):
         "root": {
             "geometricError": max_geometric_error,
             "transform":  [
-            -0.8689431670902953,
-            -0.49491188343692777,
+            -0.9724490461611339,
+            -0.23311553491841935,
             0.0,
             0.0,
-            0.24072931082139618,
-            -0.422661279223994,
-            0.8737315617260216,
+            0.11409534345909608,
+            -0.4759524411663661,
+            0.8720387183770728,
             0.0,
-            -0.43242013283211367,
-            0.759223070432959,
-            0.4864084271924237,
+            -0.20328577230404418,
+            0.8480132199013621,
+            0.4894368944524639,
             0.0,
-            -2760218.5431158366,
-            4846262.785326917,
-            3084050.943985503,
+            -1297715.2531565928,
+            5413461.443324731,
+            3103503.393833963,
             1.0
             ],
             "boundingVolume": {
@@ -166,5 +166,5 @@ def merge_json_files(folder_path, output_file="tileset.json"):
 
 if __name__ == "__main__":
     # 替换为你的JSON文件所在文件夹路径
-    json_folder = "D:\\Project\\3dgsModel\\qiyu"
+    json_folder = "D:\\WorkProject\\3DGSTiles\\Tiles"
     merge_json_files(json_folder)

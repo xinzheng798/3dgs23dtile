@@ -13,8 +13,8 @@
             "args": [
                 "--INPUT_GSPLY_Path", "D:\\Project\\3dgsModel\\kuminfan-test\\point_cloud_qingfeng.ply",
                 "--OUTPUT_GSPLY_FOLDER", "D:\\Project\\3dgsModel\\kuminfan-test\\output",
-                "--LATITUDE", "37.06609",
-                "--LONGITUDE", "114.50201",
+                "--LATITUDE", "29.08915337128548",
+                "--LONGITUDE", "-9.0797",
                 "--ALTITUDE", "0"
             ]
         },
