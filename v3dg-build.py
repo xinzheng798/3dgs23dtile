@@ -7,7 +7,7 @@ from libraries.cliconfigs import VGBuildConfig
 from tool_spz import compress_ply_files
 from tool_gltf import main_convert_to_gltf,TileNode
 from tool_3dtiles import main_test,GpsCoords
-
+import shutil
 from typing import Dict, List
 
 def VgBuild(vg_build_config: VGBuildConfig):
@@ -47,13 +47,22 @@ if __name__ == "__main__":
     compress_ply_files(splitpath,spzpath)
     
     #glb
-    glbpath = Path(vg_build_config.OUTPUT_FOLDER_PATH)/"tileset"
+    glbpath = Path(vg_build_config.OUTPUT_FOLDER_PATH)/"gstiles"
     tile_node_dict: Dict[int, TileNode] = {}
     main_convert_to_gltf(tile_node_dict,splitpath,spzpath,glbpath)
 
     gpsCoords=GpsCoords(vg_build_config.LATITUDE,vg_build_config.LONGITUDE,vg_build_config.ALTITUDE)
     #tileset
     main_test(gpsCoords,glbpath,tile_node_dict,glbpath)
+    # Clean up temporary folders
+    ExLog("Starting cleanup of temporary files...")
+    if splitpath.exists():
+        shutil.rmtree(splitpath)
+        print(f"Deleted temporary folder: {splitpath}")
+    if spzpath.exists():
+        shutil.rmtree(spzpath)
+        print(f"Deleted temporary folder: {spzpath}")
+    ExLog("Temporary files cleanup completed!")
 
 
 
