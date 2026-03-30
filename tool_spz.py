@@ -9,7 +9,7 @@ def compress_ply_file(input_file: str, output_file: str, progress_queue) -> None
     progress_queue.put(None)  # 使用 None 作为任务完成的信号
     
     current_directory = os.getcwd()
-    command = current_directory + "/bin/spz_tool_3.exe -i " + input_file + " -o " + output_file
+    command = current_directory + "/bin/spz_linux -i " + input_file + " -o " + output_file
 
     os.system(command)
 

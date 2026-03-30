@@ -1,16 +1,23 @@
-# [V3DG]
+.DS_Store
+*.pyc
 
-_3dgs-assets/*
-!_3dgs-assets/donut/
-!_3dgs-assets/README.md
-_v3dg-bundles/*
-# _layout-descriptions/
-_output*
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+*.cmake
 
-# [Temporary]
+# Build directories
+build/
+Build/
+BUILD/
+out/
+_build/
 
-_playground*
-
-# [Python]
-
-__pycache__
+# CMake temporary files
+*.tmp
+*.cmake~
+spz
+GS-Tiles
+data
