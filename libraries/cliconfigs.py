@@ -1,4 +1,5 @@
 import argparse, datetime, zoneinfo, pathlib,os
+import json
 
 import numpy as np
 
@@ -48,6 +49,7 @@ class VGBuildConfig(BaseConfig):
         self.INPUT_GSPLY_Path: str = ""
         self.OUTPUT_GSPLY_FOLDER: str = ""
         self.LOCAL_OUTPUT_FOLDER: str = ""
+        self.REFERENCE_LAA_PATH: str = ""
         self.MOVE_OUTPUT_TO_MNT: bool = True
         
         self.LATITUDE: float = 26.123456
@@ -98,11 +100,21 @@ class VGBuildConfig(BaseConfig):
         self.MOVE_OUTPUT_TO_MNT: pathlib.Path = pathlib.Path(self.OUTPUT_GSPLY_FOLDER)
         self.LOCAL_OUTPUT_FOLDER: str = os.sep.join(['home' if i == 1 else p for i, p in enumerate(os.path.normpath(self.OUTPUT_GSPLY_FOLDER).split(os.sep))]) # SHJ
         self.OUTPUT_FOLDER_PATH: pathlib.Path = pathlib.Path(self.LOCAL_OUTPUT_FOLDER)
+        self.REFERENCE_LAA_PATH: pathlib.Path = pathlib.Path(self.REFERENCE_LAA_PATH)
+
+        # Load latitude, longitude, altitude from JSON if path is set
+        if self.REFERENCE_LAA_PATH and self.REFERENCE_LAA_PATH.exists():
+            with open(self.REFERENCE_LAA_PATH, 'r') as f:
+                laa_data = json.load(f)
+            self.LATITUDE = laa_data.get("latitude", self.LATITUDE)
+            self.LONGITUDE = laa_data.get("longitude", self.LONGITUDE)
+            self.ALTITUDE = laa_data.get("altitude", self.ALTITUDE)
+
         self.OUTPUT_FOLDER_PATH.mkdir(parents=True, exist_ok=True)
 
         # [config]
 
-        #ExLog(f"processed config: {vars(self)=}")
+        ExLog(f"processed config: {vars(self)=}")
 
 
 class VGSelectConfig(BaseConfig):
