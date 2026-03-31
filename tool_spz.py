@@ -8,7 +8,7 @@ def compress_ply_file(input_file: str, output_file: str, progress_queue) -> None
     # 通知主进程任务完成
     progress_queue.put(None)  # 使用 None 作为任务完成的信号
     
-    command = "/code/3-dgsto-tiles/bin/spz_linux -i " + input_file + " -o " + output_file
+    command = "/3-dgsto-tiles/bin/spz_linux -i " + input_file + " -o " + output_file
 
     os.system(command)
 

@@ -1,4 +1,4 @@
-import argparse, datetime, zoneinfo, pathlib
+import argparse, datetime, zoneinfo, pathlib,os
 
 import numpy as np
 
@@ -45,8 +45,10 @@ class BaseConfig:
 class VGBuildConfig(BaseConfig):
     def __init__(self, parser: argparse.ArgumentParser = None):
         # [asset]
-        self.INPUT_GSPLY_Path: str = "D:\\WorkProject\\splat-3dtiles-master\\3dgsModel\\FuJian_JiPei_BianDianZhan\\point_cloud\\iteration_30000\\point_cloud.ply"
-        self.OUTPUT_GSPLY_FOLDER: str = "D:\\WorkProject\\splat-3dtiles-master\\lod\\_3dgs-assets"
+        self.INPUT_GSPLY_Path: str = ""
+        self.OUTPUT_GSPLY_FOLDER: str = ""
+        self.LOCAL_OUTPUT_FOLDER: str = ""
+        self.MOVE_OUTPUT_TO_MNT: bool = True
         
         self.LATITUDE: float = 26.123456
         self.LONGITUDE: float = 119.654321
@@ -93,8 +95,9 @@ class VGBuildConfig(BaseConfig):
         ).strftime("%y%m%d-%H%M%S")
         
         self.ASSET_GSPLY_PATH: pathlib.Path = pathlib.Path(self.INPUT_GSPLY_Path)
-        
-        self.OUTPUT_FOLDER_PATH: pathlib.Path = pathlib.Path(self.OUTPUT_GSPLY_FOLDER)
+        self.MOVE_OUTPUT_TO_MNT: pathlib.Path = pathlib.Path(self.OUTPUT_GSPLY_FOLDER)
+        self.LOCAL_OUTPUT_FOLDER: str = os.sep.join(['home' if i == 1 else p for i, p in enumerate(os.path.normpath(self.OUTPUT_GSPLY_FOLDER).split(os.sep))]) # SHJ
+        self.OUTPUT_FOLDER_PATH: pathlib.Path = pathlib.Path(self.LOCAL_OUTPUT_FOLDER)
         self.OUTPUT_FOLDER_PATH.mkdir(parents=True, exist_ok=True)
 
         # [config]

@@ -1,4 +1,4 @@
-import argparse, time
+import argparse, time,os
 from pathlib import Path
 from libraries.classes import GsPly, Cluster
 from libraries.utilities import ExLog, setup_torch_and_random
@@ -42,12 +42,13 @@ if __name__ == "__main__":
     print(f"VgBuild execution completed!")
     print(f"Total time elapsed: {duration_seconds:.4f} seconds ({duration_ms:.2f} milliseconds)")
 
-    splitpath = Path(vg_build_config.OUTPUT_FOLDER_PATH)/"split"
-    spzpath = Path(vg_build_config.OUTPUT_FOLDER_PATH)/"spz"
+    splitpath = Path(vg_build_config.LOCAL_OUTPUT_FOLDER)/"split"
+    spzpath = Path(vg_build_config.LOCAL_OUTPUT_FOLDER)/"spz"
     compress_ply_files(splitpath,spzpath)
     
     #glb
-    glbpath = Path(vg_build_config.OUTPUT_FOLDER_PATH)/"gstiles"
+    #vg_build_config.OUTPUT_FOLDER_PATH
+    glbpath = Path(vg_build_config.LOCAL_OUTPUT_FOLDER)/"gstiles"
     tile_node_dict: Dict[int, TileNode] = {}
     main_convert_to_gltf(tile_node_dict,splitpath,spzpath,glbpath)
 
@@ -63,6 +64,8 @@ if __name__ == "__main__":
         shutil.rmtree(spzpath)
         print(f"Deleted temporary folder: {spzpath}")
     ExLog("Temporary files cleanup completed!")
+    target_path = Path(vg_build_config.MOVE_OUTPUT_TO_MNT)
+    shutil.move(str(glbpath), str(target_path))
 
 
 
