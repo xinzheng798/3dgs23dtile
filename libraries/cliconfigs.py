@@ -49,7 +49,7 @@ class VGBuildConfig(BaseConfig):
         self.INPUT_GSPLY_Path: str = ""
         self.OUTPUT_GSPLY_FOLDER: str = ""
         self.LOCAL_OUTPUT_FOLDER: str = ""
-        self.REFERENCE_LAA_PATH: str = ""
+        self.REFERENCE_LAA_PATH: str = "/dfsdfsdfs"
         self.MOVE_OUTPUT_TO_MNT: bool = True
         
         self.LATITUDE: float = 26.123456
